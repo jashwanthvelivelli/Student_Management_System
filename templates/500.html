@@ -1,0 +1,13 @@
+<!--
+File Description: Friendly 500 error page for unexpected server or database failures.
+Project Name: Student Management System
+-->
+{% extends "base.html" %}
+{% block title %}Server Error{% endblock %}
+{% block content %}
+<section class="error-page">
+    <h1>500</h1>
+    <p>{% if database_error %}A database connection error occurred.{% else %}An unexpected error occurred.{% endif %}</p>
+    <a class="primary-button" href="{{ url_for('dashboard.dashboard') if current_admin else url_for('auth.login') }}">Go Back</a>
+</section>
+{% endblock %}

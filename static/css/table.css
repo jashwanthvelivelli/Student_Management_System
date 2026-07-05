@@ -1,0 +1,83 @@
+/*
+File Description: Tables, filters, import controls, pagination, and responsive table behavior.
+Project Name: Student Management System
+*/
+.filter-card {
+    display: grid;
+    grid-template-columns: 2fr repeat(4, 1fr) auto auto;
+    gap: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.import-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.responsive-table {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th, td {
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+th {
+    color: var(--muted);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+tbody tr:hover {
+    background: var(--surface-soft);
+}
+
+.action-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.delete-form { margin: 0; }
+.delete-form button {
+    background: transparent;
+    color: var(--danger);
+    padding: 0;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 0;
+}
+
+.pagination a, .pagination span {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+}
+
+@media (max-width: 1180px) {
+    .filter-card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+    .filter-card, .import-row { grid-template-columns: 1fr; flex-direction: column; align-items: stretch; }
+}

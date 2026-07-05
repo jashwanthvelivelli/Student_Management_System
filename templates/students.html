@@ -1,0 +1,92 @@
+<!--
+File Description: Student listing page with search, filters, sorting, import, export, and pagination.
+Project Name: Student Management System
+-->
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Records</p>
+        <h1>Students</h1>
+    </div>
+    <a class="primary-button" href="{{ url_for('student.add_student') }}">Add Student</a>
+</div>
+
+<form class="filter-card" method="get">
+    <input type="search" name="search" id="studentSearch" placeholder="Search ID, name, email, department" value="{{ search }}">
+    <select name="department">
+        <option value="">All Departments</option>
+        {% for department in departments %}
+        <option value="{{ department }}" {% if selected_department == department %}selected{% endif %}>{{ department }}</option>
+        {% endfor %}
+    </select>
+    <select name="status">
+        <option value="">All Status</option>
+        <option value="Active" {% if selected_status == "Active" %}selected{% endif %}>Active</option>
+        <option value="Inactive" {% if selected_status == "Inactive" %}selected{% endif %}>Inactive</option>
+    </select>
+    <select name="sort">
+        <option value="created_at" {% if sort == "created_at" %}selected{% endif %}>Newest</option>
+        <option value="full_name" {% if sort == "full_name" %}selected{% endif %}>Name</option>
+        <option value="cgpa" {% if sort == "cgpa" %}selected{% endif %}>CGPA</option>
+        <option value="attendance_percentage" {% if sort == "attendance_percentage" %}selected{% endif %}>Attendance</option>
+    </select>
+    <select name="direction">
+        <option value="desc" {% if direction == "desc" %}selected{% endif %}>Descending</option>
+        <option value="asc" {% if direction == "asc" %}selected{% endif %}>Ascending</option>
+    </select>
+    <button class="secondary-button" type="submit">Apply</button>
+    <a class="secondary-button" href="{{ url_for('student.export_students') }}">Export CSV</a>
+</form>
+
+<form class="import-row" action="{{ url_for('student.import_students') }}" method="post" enctype="multipart/form-data">
+    <input type="file" name="csv_file" accept=".csv" required>
+    <button class="secondary-button" type="submit">Import CSV</button>
+</form>
+
+<div class="responsive-table panel">
+    <table id="studentsTable">
+        <thead>
+            <tr><th>Student ID</th><th>Name</th><th>Email</th><th>Department</th><th>Year</th><th>CGPA</th><th>Attendance</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.student_id }}</td>
+                <td>{{ student.full_name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.department }}</td>
+                <td>{{ student.academic_year }}</td>
+                <td>{{ student.cgpa }}</td>
+                <td>{{ student.attendance_percentage }}%</td>
+                <td><span class="status {{ student.status|lower }}">{{ student.status }}</span></td>
+                <td class="action-cell">
+                    <a href="{{ url_for('student.student_details', student_pk=student.id) }}">View</a>
+                    <a href="{{ url_for('student.edit_student', student_pk=student.id) }}">Edit</a>
+                    <form method="post" action="{{ url_for('student.delete_student', student_pk=student.id) }}" class="delete-form">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="9">No matching students found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<nav class="pagination">
+    {% if pagination.has_prev %}
+    <a href="{{ url_for('student.list_students', page=pagination.prev_num, search=search, department=selected_department, status=selected_status, sort=sort, direction=direction) }}">Previous</a>
+    {% endif %}
+    <span>Page {{ pagination.page }} of {{ pagination.pages or 1 }}</span>
+    {% if pagination.has_next %}
+    <a href="{{ url_for('student.list_students', page=pagination.next_num, search=search, department=selected_department, status=selected_status, sort=sort, direction=direction) }}">Next</a>
+    {% endif %}
+</nav>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/search.js') }}"></script>
+<script src="{{ url_for('static', filename='js/delete.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,13 @@
+<!--
+File Description: Friendly 404 error page for invalid application URLs.
+Project Name: Student Management System
+-->
+{% extends "base.html" %}
+{% block title %}Page Not Found{% endblock %}
+{% block content %}
+<section class="error-page">
+    <h1>404</h1>
+    <p>The page you requested could not be found.</p>
+    <a class="primary-button" href="{{ url_for('dashboard.dashboard') if current_admin else url_for('auth.login') }}">Go Back</a>
+</section>
+{% endblock %}

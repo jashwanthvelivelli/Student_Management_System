@@ -1,0 +1,14 @@
+# File Description: Git ignore rules for Python, environment, IDE, and upload artifacts.
+# Project Name: Student Management System
+
+__pycache__/
+venv/
+.env
+*.pyc
+instance/
+uploads/
+static/images/uploads/*
+!static/images/uploads/.gitkeep
+.idea/
+.vscode/
+.pytest_cache/

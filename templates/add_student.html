@@ -1,0 +1,41 @@
+<!--
+File Description: Form for creating a new student record.
+Project Name: Student Management System
+-->
+{% extends "base.html" %}
+{% block title %}Add Student{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">New Record</p><h1>Add Student</h1></div></div>
+<form class="form-card student-form" method="post" enctype="multipart/form-data" novalidate>
+    <div class="form-grid">
+        <label>Student ID<input name="student_id" required value="{{ form.get('student_id', '') }}"></label>
+        <label>Full Name<input name="full_name" required value="{{ form.get('full_name', '') }}"></label>
+        <label>Email<input type="email" name="email" required value="{{ form.get('email', '') }}"></label>
+        <label>Phone Number<input name="phone_number" required value="{{ form.get('phone_number', '') }}"></label>
+        <label>Department<input name="department" required value="{{ form.get('department', '') }}"></label>
+        <label>Academic Year<input name="academic_year" required placeholder="First Year" value="{{ form.get('academic_year', '') }}"></label>
+        <label>Section<input name="section" required value="{{ form.get('section', '') }}"></label>
+        <label>CGPA<input type="number" step="0.01" min="0" max="10" name="cgpa" required value="{{ form.get('cgpa', '') }}"></label>
+        <label>Attendance %<input type="number" step="0.01" min="0" max="100" name="attendance_percentage" required value="{{ form.get('attendance_percentage', '') }}"></label>
+        <label>Date of Birth<input type="date" name="date_of_birth" required value="{{ form.get('date_of_birth', '') }}"></label>
+        <label>Gender<select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+        <label>Admission Date<input type="date" name="admission_date" required value="{{ form.get('admission_date', '') }}"></label>
+        <label>City<input name="city" required value="{{ form.get('city', '') }}"></label>
+        <label>State<input name="state" required value="{{ form.get('state', '') }}"></label>
+        <label>Zip Code<input name="zip_code" required value="{{ form.get('zip_code', '') }}"></label>
+        <label>Status<select name="status"><option>Active</option><option>Inactive</option></select></label>
+        <label>Parent Name<input name="parent_name" required value="{{ form.get('parent_name', '') }}"></label>
+        <label>Parent Contact<input name="parent_contact" required value="{{ form.get('parent_contact', '') }}"></label>
+        <label class="full-span">Address<textarea name="address" required>{{ form.get('address', '') }}</textarea></label>
+        <label class="full-span">Profile Image<input type="file" name="profile_image" id="profileImage" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+    </div>
+    <img id="imagePreview" class="image-preview" alt="Profile preview">
+    <div class="form-actions">
+        <a class="secondary-button" href="{{ url_for('student.list_students') }}">Cancel</a>
+        <button class="primary-button" type="submit">Save Student</button>
+    </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,74 @@
+/*
+File Description: Form layout, authentication form, file upload, and validation state styling.
+Project Name: Student Management System
+*/
+.form-card {
+    padding: 22px;
+}
+
+.auth-form {
+    display: grid;
+    gap: 16px;
+}
+
+.student-form {
+    display: grid;
+    gap: 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+label {
+    display: grid;
+    gap: 7px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.password-field {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+}
+
+.password-field button {
+    padding: 0 12px;
+    background: var(--surface-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.image-preview {
+    display: none;
+    max-width: 150px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.image-preview.visible {
+    display: block;
+}
+
+.invalid {
+    border-color: var(--danger);
+    outline: 2px solid rgba(220, 38, 38, 0.15);
+}
+
+@media (max-width: 1000px) {
+    .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-actions { flex-direction: column-reverse; }
+}

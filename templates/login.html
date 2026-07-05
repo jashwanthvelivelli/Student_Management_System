@@ -1,0 +1,33 @@
+<!--
+File Description: Administrator login screen with password visibility control.
+Project Name: Student Management System
+-->
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block content %}
+<div class="auth-layout">
+    <section class="auth-panel">
+        <div class="auth-copy">
+            <p class="eyebrow">Student Management System</p>
+            <h1>Admin Login</h1>
+            <p>Manage student records, attendance, academics, and department insights from one secure workspace.</p>
+        </div>
+        <form class="form-card auth-form" method="post" novalidate>
+            <label>Username
+                <input type="text" name="username" required autocomplete="username">
+            </label>
+            <label>Password
+                <span class="password-field">
+                    <input type="password" name="password" id="passwordInput" required autocomplete="current-password">
+                    <button type="button" id="togglePassword">Show</button>
+                </span>
+            </label>
+            <button class="primary-button" type="submit">Login</button>
+            <p class="hint">Default admin: <strong>admin</strong> / <strong>Admin@123</strong></p>
+        </form>
+    </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+{% endblock %}

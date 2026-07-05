@@ -1,0 +1,74 @@
+<!--
+File Description: Administrator dashboard showing statistics, charts, and recent students.
+Project Name: Student Management System
+-->
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Overview</p>
+        <h1>Dashboard</h1>
+    </div>
+    <a class="primary-button" href="{{ url_for('student.add_student') }}">Add Student</a>
+</div>
+
+<section class="stats-grid">
+    <article class="stat-card"><span>Total Students</span><strong data-stat="{{ total_students }}">{{ total_students }}</strong></article>
+    <article class="stat-card"><span>Average CGPA</span><strong data-stat="{{ average_cgpa }}">{{ average_cgpa }}</strong></article>
+    <article class="stat-card"><span>Departments</span><strong data-stat="{{ total_departments }}">{{ total_departments }}</strong></article>
+    <article class="stat-card"><span>Attendance</span><strong data-stat="{{ average_attendance }}">{{ average_attendance }}%</strong></article>
+</section>
+
+<section class="dashboard-grid">
+    <article class="panel">
+        <h2>Students by Department</h2>
+        {% for item in students_by_department %}
+        <div class="bar-row">
+            <span>{{ item.label }}</span>
+            <div class="bar"><i style="width: {{ (item.count / total_students * 100) if total_students else 0 }}%"></i></div>
+            <b>{{ item.count }}</b>
+        </div>
+        {% else %}
+        <p class="muted">No student records available.</p>
+        {% endfor %}
+    </article>
+    <article class="panel">
+        <h2>Students by Year</h2>
+        {% for item in students_by_year %}
+        <div class="bar-row">
+            <span>{{ item.label }}</span>
+            <div class="bar"><i style="width: {{ (item.count / total_students * 100) if total_students else 0 }}%"></i></div>
+            <b>{{ item.count }}</b>
+        </div>
+        {% else %}
+        <p class="muted">No year data available.</p>
+        {% endfor %}
+    </article>
+</section>
+
+<section class="panel">
+    <div class="section-title">
+        <h2>Recently Added Students</h2>
+        <a href="{{ url_for('student.list_students') }}">View all</a>
+    </div>
+    <div class="responsive-table">
+        <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>CGPA</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for student in recent_students %}
+                <tr>
+                    <td>{{ student.student_id }}</td>
+                    <td>{{ student.full_name }}</td>
+                    <td>{{ student.department }}</td>
+                    <td>{{ student.cgpa }}</td>
+                    <td><span class="status {{ student.status|lower }}">{{ student.status }}</span></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5">No students added yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

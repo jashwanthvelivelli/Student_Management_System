@@ -1,0 +1,56 @@
+<!--
+File Description: Shared application layout with sidebar, navbar, flash messages, and scripts.
+Project Name: Student Management System
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/table.css') }}">
+</head>
+<body>
+    {% if current_admin %}
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">SMS</div>
+        <nav>
+            <a href="{{ url_for('dashboard.dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('student.list_students') }}">Students</a>
+            <a href="{{ url_for('student.add_student') }}">Add Student</a>
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </nav>
+    </aside>
+    {% endif %}
+    <main class="app-shell {% if not current_admin %}login-shell{% endif %}">
+        {% if current_admin %}
+        <header class="topbar">
+            <button class="icon-button" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+            <form class="top-search" action="{{ url_for('student.list_students') }}" method="get">
+                <input type="search" name="search" placeholder="Search students" autocomplete="off">
+            </form>
+            <button class="icon-button" id="themeToggle" aria-label="Toggle theme">◐</button>
+            <span class="admin-pill">{{ current_admin }}</span>
+        </header>
+        {% endif %}
+        <section class="content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-stack" id="flashStack">
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='js/sidebar.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

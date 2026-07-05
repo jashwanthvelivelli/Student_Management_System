@@ -1,0 +1,35 @@
+<!--
+File Description: Complete student profile and academic detail page.
+Project Name: Student Management System
+-->
+{% extends "base.html" %}
+{% block title %}Student Details{% endblock %}
+{% block content %}
+<div class="profile-layout">
+    <aside class="profile-card">
+        {% if student.profile_image %}
+        <img src="{{ url_for('static', filename=student.profile_image) }}" alt="{{ student.full_name }}">
+        {% else %}
+        <div class="avatar-fallback">{{ student.full_name[:1] }}</div>
+        {% endif %}
+        <h1>{{ student.full_name }}</h1>
+        <p>{{ student.student_id }}</p>
+        <span class="status {{ student.status|lower }}">{{ student.status }}</span>
+        <a class="primary-button" href="{{ url_for('student.edit_student', student_pk=student.id) }}">Edit Profile</a>
+    </aside>
+    <section class="details-grid panel">
+        {% for label, value in [
+            ('Email', student.email), ('Phone', student.phone_number), ('Department', student.department),
+            ('Academic Year', student.academic_year), ('Section', student.section), ('CGPA', student.cgpa),
+            ('Attendance', student.attendance_percentage ~ '%'), ('Date of Birth', student.date_of_birth),
+            ('Gender', student.gender), ('Admission Date', student.admission_date), ('City', student.city),
+            ('State', student.state), ('Zip Code', student.zip_code), ('Parent Name', student.parent_name),
+            ('Parent Contact', student.parent_contact), ('Created', student.created_at.strftime('%Y-%m-%d')),
+            ('Updated', student.updated_at.strftime('%Y-%m-%d'))
+        ] %}
+        <div><span>{{ label }}</span><strong>{{ value }}</strong></div>
+        {% endfor %}
+        <div class="full-span"><span>Address</span><strong>{{ student.address }}</strong></div>
+    </section>
+</div>
+{% endblock %}

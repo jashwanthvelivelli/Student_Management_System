@@ -1,0 +1,42 @@
+<!--
+File Description: Form for editing an existing student record.
+Project Name: Student Management System
+-->
+{% extends "base.html" %}
+{% block title %}Edit Student{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Update Record</p><h1>Edit Student</h1></div></div>
+<form class="form-card student-form" method="post" enctype="multipart/form-data" novalidate>
+    <div class="form-grid">
+        <label>Student ID<input name="student_id" required value="{{ student.student_id }}"></label>
+        <label>Full Name<input name="full_name" required value="{{ student.full_name }}"></label>
+        <label>Email<input type="email" name="email" required value="{{ student.email }}"></label>
+        <label>Phone Number<input name="phone_number" required value="{{ student.phone_number }}"></label>
+        <label>Department<input name="department" required value="{{ student.department }}"></label>
+        <label>Academic Year<input name="academic_year" required value="{{ student.academic_year }}"></label>
+        <label>Section<input name="section" required value="{{ student.section }}"></label>
+        <label>CGPA<input type="number" step="0.01" min="0" max="10" name="cgpa" required value="{{ student.cgpa }}"></label>
+        <label>Attendance %<input type="number" step="0.01" min="0" max="100" name="attendance_percentage" required value="{{ student.attendance_percentage }}"></label>
+        <label>Date of Birth<input type="date" name="date_of_birth" required value="{{ student.date_of_birth }}"></label>
+        <label>Gender<select name="gender" required><option {% if student.gender == 'Male' %}selected{% endif %}>Male</option><option {% if student.gender == 'Female' %}selected{% endif %}>Female</option><option {% if student.gender == 'Other' %}selected{% endif %}>Other</option></select></label>
+        <label>Admission Date<input type="date" name="admission_date" required value="{{ student.admission_date }}"></label>
+        <label>City<input name="city" required value="{{ student.city }}"></label>
+        <label>State<input name="state" required value="{{ student.state }}"></label>
+        <label>Zip Code<input name="zip_code" required value="{{ student.zip_code }}"></label>
+        <label>Status<select name="status"><option {% if student.status == 'Active' %}selected{% endif %}>Active</option><option {% if student.status == 'Inactive' %}selected{% endif %}>Inactive</option></select></label>
+        <label>Parent Name<input name="parent_name" required value="{{ student.parent_name }}"></label>
+        <label>Parent Contact<input name="parent_contact" required value="{{ student.parent_contact }}"></label>
+        <label class="full-span">Address<textarea name="address" required>{{ student.address }}</textarea></label>
+        <label class="full-span">Profile Image<input type="file" name="profile_image" id="profileImage" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+    </div>
+    {% if student.profile_image %}<img src="{{ url_for('static', filename=student.profile_image) }}" class="image-preview visible" alt="{{ student.full_name }}">{% endif %}
+    <img id="imagePreview" class="image-preview" alt="Profile preview">
+    <div class="form-actions">
+        <a class="secondary-button" href="{{ url_for('student.student_details', student_pk=student.id) }}">Cancel</a>
+        <button class="primary-button" type="submit">Update Student</button>
+    </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+{% endblock %}
