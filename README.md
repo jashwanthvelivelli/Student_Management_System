@@ -27,14 +27,13 @@ Student Management System is a complete Flask and MySQL web application for secu
 - Flask-SQLAlchemy
 - MySQL
 - PyMySQL
-- Jinja2
 - HTML5, CSS3, JavaScript
 
 ## Project Structure
 
 ```text
 student-management-system/
-├── app.py
+├── main.py
 ├── config.py
 ├── requirements.txt
 ├── README.md
