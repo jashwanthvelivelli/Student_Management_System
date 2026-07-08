@@ -84,7 +84,7 @@ UPLOAD_FOLDER=static/images/uploads
 ## Running the Project
 
 ```bash
-python app.py
+python main.py
 ```
 
 Open `http://127.0.0.1:5000` in your browser.
